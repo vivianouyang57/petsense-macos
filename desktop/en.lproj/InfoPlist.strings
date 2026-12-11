@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "PetSense uses the microphone when you start dictation or a voice call.";
+"NSSpeechRecognitionUsageDescription" = "PetSense uses on-device speech recognition to turn your speech into chat messages.";
+"NSCameraUsageDescription" = "PetSense uses the camera for an explicit local preview or during voice turns when you enable video. It does not save frames.";

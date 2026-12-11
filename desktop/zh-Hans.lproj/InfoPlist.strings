@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "PetSense 在你开启听写或语音通话时使用麦克风。";
+"NSSpeechRecognitionUsageDescription" = "PetSense 用本机语音识别把你说的话转成聊天文字。";
+"NSCameraUsageDescription" = "PetSense 只在你主动预览，或开启摄像头并进行语音对话时读取画面，不保存画面。";
