@@ -1,23 +1,24 @@
-# PetSense
+# PetSense for Mac
 
-PetSense is a native macOS desktop companion that changes how it responds based on what you say, how you say it, and optional facial-expression cues. Choose a 3D cat or dog, speak in English or Mandarin, and turn the camera off whenever you want.
+**A native 3D desktop companion with on-device voice and expression sensing.**
 
-## See what it does
+PetSense adapts how it replies using what you say, acoustic cues, and optional camera input. It supports hands-free English and Mandarin conversation, with a choice of ten animated cats and dogs. Everything essential to the local experience works without a Gemini key in the bundled Mac build.
 
-- **Voice:** start once, speak naturally, and pause for the pet to answer. Local chat does not need a Gemini key.
-- **Responsive conversation:** the pet can celebrate good news, listen without rushing into advice, or offer quiet company. Clear words take precedence over uncertain signals.
-- **Companion memory:** teach custom commands and save preferences locally. This changes how the pet responds; it does not retrain the model.
-- **Optional Gemini:** either use Gemini Live audio, or use Expression-linked mode, which sends transcripts and response guidance after local analysis. It does not upload audio or camera frames in this second mode. Enter your own key only if you elect to use a Gemini option.
-- **Desktop presence:** five cats and five dogs, with a movable 3D companion and lightweight call controls.
+[Architecture and evaluation](docs/research.md) · [Build for Mac](docs/build.md) · [Privacy](docs/privacy.md)
 
-## How it works
+## Engineering highlights
 
-SwiftUI, AppKit and SceneKit manage the pet and its controls. In local voice mode, Whisper transcribes each turn, acoustic features describe aspects of voice delivery, and optional YuNet and MobileFaceNet inference supplies facial-expression cues. A response policy selects the approach and delivery before the local or Gemini model replies. Face-model labels are not claims about someone's inner state.
+- **Local multimodal inference.** Whisper transcription, pitch and energy analysis, and optional facial-expression inference produce separate cues. The response policy handles missing or conflicting inputs, prioritises what the user says, and chooses both the reply approach and speech rhythm.
+- **Native desktop experience.** SwiftUI and AppKit handle chat and call controls; SceneKit renders the floating, animated pet. Voice resumes listening after each reply, without another button press.
+- **Personalisation.** The pet remembers explicitly taught commands and preferences on the Mac. This changes its behaviour without retraining the language model.
+- **Optional Gemini.** Gemini Live handles audio conversation. The separate Expression-linked mode sends only transcripts and reply guidance after local analysis, and reads the reply in the selected local voice.
 
-The research behind the project compares audio, text, and video on MELD. [Experiment notes](docs/research.md) distinguish the offline benchmark from real-world camera use.
+## Evaluation
+
+The research stage compared eleven text, audio and video configurations across three seeds on MELD. Text plus audio achieved **43.77% mean test macro F1**, versus **43.30%** for the quality-aware gate. This benchmark is separate from the desktop app's webcam behaviour. Automated checks cover all seven expression-response routes, missing-camera fallback, and the text-only Gemini request contract. See [research notes](docs/research.md) for the comparison and its limitations.
 
 ## Run or build
 
-The complete local demo requires an Apple-silicon Mac with macOS 14 or later. This repository contains source and the attributed 3D assets, not the full installation bundle. See [Build and runtime options](docs/build.md), [Privacy](docs/privacy.md), and [Third-party credits](docs/credits.md).
+The complete local demo requires an Apple-silicon Mac with macOS 14 or later. This repository contains the native app source and character assets; the full local installation bundle is separate. See [build and runtime options](docs/build.md).
 
-The current Mac build uses hands-free turn-taking for expression-linked replies. Screen understanding, automatic model retraining, and real-pet digital twins are not implemented.
+[Asset and dependency credits](docs/credits.md)

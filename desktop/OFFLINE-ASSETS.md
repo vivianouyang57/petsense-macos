@@ -1,6 +1,6 @@
 # PetSense · Mac portfolio edition
 
-Open PetSense on an Apple-silicon Mac. Click the pet and choose **Start voice chat** to speak, or type in the chat window. Choose English or Mandarin before speaking. Camera is off initially; in English mode, turn on **Affect sensing** and **Use camera during chat** to try the original model. Video, voice, and saved preferences remain local. This mode detects pauses between utterances; accuracy and response speed depend on the Mac and input quality. The original emotion model is an English research model, not a measure of how someone really feels.
+Open PetSense on an Apple-silicon Mac. Click the pet and choose **Start voice chat**, or type in the chat window. Choose English or Mandarin before speaking. The camera is off initially. Turn on **Adapt replies to voice and face cues** and optionally enable the camera. Video, voice, and saved preferences remain local in local voice mode. The optional original MELD model is an English research model; the separate facial-expression path is available in either language.
 
 ## Included components
 
