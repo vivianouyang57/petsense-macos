@@ -1,21 +1,21 @@
 # PetSense for Mac
 
-**A native 3D desktop companion with on-device voice and expression sensing.**
+**A native macOS companion that adapts spoken replies to voice and optional facial-expression cues.**
 
-PetSense adapts how it replies using what you say, acoustic cues, and optional camera input. It supports hands-free English and Mandarin conversation, with a choice of ten animated cats and dogs. Everything essential to the local experience works without a Gemini key in the bundled Mac build.
+Choose an animated cat or dog, start a hands-free conversation in English or Mandarin, and pause for the pet to reply. The camera is optional. If an expression suggests a different tone, the pet can respond more gently without assuming how the person feels. The bundled local mode does not require a cloud account or API key.
 
-[Architecture and evaluation](docs/research.md) · [Build for Mac](docs/build.md) · [Privacy](docs/privacy.md)
+[Architecture](docs/architecture.md) · [Build for Mac](docs/build.md) · [Research appendix](docs/research.md) · [Privacy](docs/privacy.md)
 
 ## Engineering highlights
 
-- **Local multimodal inference.** Whisper transcription, pitch and energy analysis, and optional facial-expression inference produce separate cues. The response policy handles missing or conflicting inputs, prioritises what the user says, and chooses both the reply approach and speech rhythm.
-- **Native desktop experience.** SwiftUI and AppKit handle chat and call controls; SceneKit renders the floating, animated pet. Voice resumes listening after each reply, without another button press.
-- **Personalisation.** The pet remembers explicitly taught commands and preferences on the Mac. This changes its behaviour without retraining the language model.
-- **Optional Gemini.** Gemini Live handles audio conversation. The separate Expression-linked mode sends only transcripts and reply guidance after local analysis, and reads the reply in the selected local voice.
+- **Multimodal response policy.** Local transcription, acoustic features and optional expression inference provide separate cues. The policy gives the user's words priority, falls back when signals are missing or conflict, and chooses both reply style and speech rhythm.
+- **Native voice interaction.** SwiftUI and AppKit manage chat, microphone and camera controls. SceneKit renders ten animated characters. The app resumes listening after each reply in hands-free mode.
+- **Local personalisation.** Custom commands and saved preferences persist on the Mac. They influence behaviour without retraining the language model.
+- **Optional cloud integration.** Expression-linked Gemini mode sends this session's text and response guidance, not raw audio or camera frames. Gemini Live is a separate audio mode.
 
-## Evaluation
+## Verify the implementation
 
-The research stage compared eleven text, audio and video configurations across three seeds on MELD. Text plus audio achieved **43.77% mean test macro F1**, versus **43.30%** for the quality-aware gate. This benchmark is separate from the desktop app's webcam behaviour. Automated checks cover all seven expression-response routes, missing-camera fallback, and the text-only Gemini request contract. See [research notes](docs/research.md) for the comparison and its limitations.
+Run `bash scripts/test-mac.sh` to check the seven expression-response routes, camera-off fallback and the text-only Gemini request contract. The Gemini checks use a stub, not a live account. The earlier MELD experiment is documented separately in the [research appendix](docs/research.md); it does not measure this app's webcam accuracy.
 
 ## Run or build
 
